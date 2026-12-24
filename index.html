@@ -6,138 +6,169 @@
 <title>Марат — продукты с ИИ · web3-маркетинг</title>
 <meta name="description" content="Марат: делаю продукты с помощью ИИ. Опыт в маркетинге и комьюнити международных web3-проектов.">
 <meta property="og:title" content="Марат — продукты с ИИ · web3-маркетинг">
-<meta property="og:description" content="«Движ», Pacifica Wallet Analyzer, ИИ-агент для X. Joystream, Aleo, Pacifica.">
+<meta property="og:description" content="«Движ», Pacifica Wallet Analyzer. Joystream, Aleo, Pacifica.">
 <meta property="og:image" content="img/dvizh.jpg">
 <style>
-  :root { --bg: #f6f5f0; --card: #fff; --text: #111; --muted: #5f6368; --line: #e4e2da; --accent: #c6f432; --dark: #111; }
+  :root { --bg: #ffffff; --soft: #f4f4f5; --line: #e4e4e7; --text: #18181b; --muted: #71717a; --faint: #a1a1aa; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 -apple-system, "Segoe UI", Roboto, Inter, sans-serif; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 56px 22px 40px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 Inter, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 28px; }
   a { color: inherit; }
+  /* верхняя строка */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .top .name { font-weight: 600; letter-spacing: .2px; }
+  .top nav { display: flex; gap: 24px; color: var(--muted); }
+  .top nav a { text-decoration: none; } .top nav a:hover { color: var(--text); }
   /* шапка */
-  .hero h1 { font-size: clamp(38px, 7vw, 60px); line-height: 1.02; margin: 0 0 14px; letter-spacing: -1.5px; font-weight: 900; }
-  .hero h1 span { background: var(--accent); padding: 0 8px; border-radius: 8px; }
-  .hero p { font-size: 20px; color: var(--muted); max-width: 640px; margin: 0 0 24px; }
+  .hero { padding: 84px 0 72px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(36px, 5.6vw, 56px); line-height: 1.08; margin: 0 0 22px; font-weight: 600; letter-spacing: -1.6px; max-width: 760px; }
+  .hero h1 em { font-style: normal; color: var(--faint); }
+  .hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin: 0 0 34px; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; border: 2px solid var(--dark);
-    text-decoration: none; font-weight: 700; font-size: 15px; background: var(--card); }
-  .btn.main { background: var(--dark); color: #fff; }
-  .btn:hover { transform: translateY(-1px); }
-  h2 { font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin: 64px 0 18px; }
-  /* продукты */
-  .prod { display: grid; grid-template-columns: 1fr 1.1fr; gap: 0; background: var(--card); border: 2px solid var(--dark); border-radius: 22px;
-    overflow: hidden; margin-bottom: 22px; box-shadow: 5px 5px 0 var(--dark); }
-  .prod .shot { background: #e9e7df; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; max-height: 380px; }
-  .prod .shot img { width: 100%; display: block; object-fit: cover; object-position: top; height: 100%; }
-  .prod .shot.phone { align-items: flex-start; }
-  .prod .shot.phone img { width: 62%; height: auto; margin-top: 28px; border-radius: 22px 22px 0 0; border: 6px solid #111; border-bottom: 0; }
-  .prod .body { padding: 26px 28px; display: flex; flex-direction: column; }
-  .prod h3 { margin: 0 0 4px; font-size: 26px; letter-spacing: -.5px; }
-  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent); margin-bottom: 12px; }
-  .prod p { margin: 0 0 12px; color: #333; }
-  .prod ul { margin: 0 0 16px; padding-left: 20px; color: #333; font-size: 15.5px; }
-  .prod .go { margin-top: auto; font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--accent); align-self: flex-start; }
-  .mini { background: var(--card); border: 2px solid var(--dark); border-radius: 18px; padding: 22px 26px; box-shadow: 5px 5px 0 var(--dark); }
-  .mini h3 { margin: 0 0 6px; font-size: 21px; }
-  .mini p { margin: 0; color: #333; }
+  .btn { display: inline-flex; align-items: center; padding: 11px 20px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none;
+    font-size: 14.5px; font-weight: 500; background: var(--bg); transition: border-color .15s, background .15s; }
+  .btn:hover { border-color: var(--text); }
+  .btn.main { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn.main:hover { background: #3f3f46; }
+  /* разделы */
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { display: grid; grid-template-columns: 200px 1fr; gap: 32px; }
+  .sec-title { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+  /* продукты — на всю ширину */
+  #products .sec-head { grid-template-columns: 1fr; gap: 36px; }
+  .prod { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--line); }
+  .prod:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+  .shot { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; height: 340px; display: flex; justify-content: center; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .shot.phone img { width: 56%; height: auto; margin-top: 28px; border-radius: 18px 18px 0 0; border: 5px solid #27272a; border-bottom: 0; }
+  .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; letter-spacing: .3px; }
+  .prod h3 { margin: 0 0 12px; font-size: 26px; font-weight: 600; letter-spacing: -.6px; }
+  .prod p { margin: 0 0 16px; color: #3f3f46; }
+  .prod ul { list-style: none; margin: 0 0 22px; padding: 0; color: #3f3f46; font-size: 15px; }
+  .prod li { padding: 7px 0 7px 18px; border-top: 1px solid var(--line); position: relative; }
+  .prod li::before { content: ""; position: absolute; left: 0; top: 17px; width: 6px; height: 1px; background: var(--muted); }
+  .go { font-size: 14.5px; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--text); padding-bottom: 2px; }
+  .go:hover { color: var(--muted); border-color: var(--muted); }
   /* опыт */
-  .exp { display: grid; gap: 14px; }
-  .job { display: grid; grid-template-columns: 170px 1fr; gap: 18px; padding: 18px 0; border-top: 1px solid var(--line); }
-  .job:first-child { border-top: 0; }
-  .job .who { font-weight: 800; font-size: 19px; }
-  .job .who a { font-weight: 500; font-size: 14px; color: var(--muted); display: block; text-decoration: none; }
-  .job p { margin: 0; color: #333; }
-  .job b { display: block; margin-bottom: 2px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .chip { border: 1.5px solid var(--dark); border-radius: 999px; padding: 6px 14px; font-size: 14.5px; font-weight: 600; background: var(--card); }
-  footer { margin-top: 70px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 15px; }
-  @media (max-width: 720px) {
-    .wrap { padding-top: 36px; }
-    .prod { grid-template-columns: 1fr; }
-    .prod .shot { max-height: 300px; }
-    .job { grid-template-columns: 1fr; gap: 6px; }
+  .job { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 26px 0; border-top: 1px solid var(--line); }
+  .job:first-child { border-top: 0; padding-top: 0; }
+  .job .who { font-weight: 600; font-size: 18px; }
+  .job .who a { display: block; font-weight: 400; font-size: 13.5px; color: var(--muted); text-decoration: none; margin-top: 2px; }
+  .job .who a:hover { color: var(--text); }
+  .job .role { font-weight: 500; margin-bottom: 4px; }
+  .job p { margin: 0; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; font-size: 14px; color: #3f3f46; background: var(--soft); }
+  footer { padding: 56px 0 64px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; }
+  footer .c { color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .top nav { display: none; }
+    .hero { padding: 56px 0 52px; }
+    section { padding: 52px 0; }
+    .sec-head, .job, .prod { grid-template-columns: 1fr; gap: 18px; }
+    .shot { height: 280px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <div class="top">
+    <span class="name">Марат</span>
+    <nav><a href="#products">Продукты</a><a href="#experience">Опыт</a><a href="https://t.me/MarikJudo">Контакт</a></nav>
+  </div>
+
   <header class="hero">
-    <h1>Привет, я <span>Марат</span></h1>
-    <p>Делаю продукты с помощью ИИ — от идеи до работающего сервиса. Опыт в маркетинге и комьюнити международных web3-проектов.</p>
+    <div class="eyebrow">Продукты с ИИ · Web3-маркетинг</div>
+    <h1>Делаю продукты с помощью ИИ — <em>от идеи до работающего сервиса</em></h1>
+    <p>Опыт в маркетинге и комьюнити международных web3-проектов. Сейчас развиваю «Движ» — приложение для знакомств через встречи.</p>
     <div class="links">
-      <a class="btn main" href="https://t.me/MarikJudo">✈️ Написать в Telegram</a>
-      <a class="btn" href="https://x.com/MarikJudo">𝕏 @MarikJudo</a>
+      <a class="btn main" href="https://t.me/MarikJudo">Написать в Telegram</a>
+      <a class="btn" href="https://x.com/MarikJudo">X · @MarikJudo</a>
       <a class="btn" href="https://coinmarketcap.com/community/profile/MarikJudo/">CoinMarketCap</a>
     </div>
   </header>
 
-  <h2>Мои продукты</h2>
+  <section id="products">
+    <div class="sec-head">
+      <div class="sec-title">Продукты</div>
+      <div>
+        <article class="prod">
+          <div class="shot phone"><img src="img/dvizh.jpg" alt="Лента встреч в приложении «Движ»"></div>
+          <div>
+            <div class="meta">Мини-приложение в Telegram · бета, 2026</div>
+            <h3>Движ</h3>
+            <p>Знакомства через встречи, а не через свайпы. Человек выбирает встречу в своём городе и жмёт «Пойду». Ничего не нужно скачивать — всё внутри Telegram.</p>
+            <ul>
+              <li>Организатор подтверждает гостей, точное место видят только подтверждённые</li>
+              <li>Рейтинг надёжности: проведённые и посещённые встречи, неявки</li>
+              <li>Напоминания и опрос «Встреча состоялась?» в боте</li>
+              <li>Любой город мира от 50 000 жителей</li>
+            </ul>
+            <a class="go" href="https://t.me/dvizh_meet_bot?start=portfolio">Открыть в Telegram</a>
+          </div>
+        </article>
 
-  <article class="prod">
-    <div class="shot phone"><img src="img/dvizh.jpg" alt="Лента встреч в приложении «Движ»"></div>
-    <div class="body">
-      <span class="tag">Telegram-приложение · бета</span>
-      <h3>Движ</h3>
-      <p>Знакомства через встречи, а не через свайпы. Человек выбирает встречу в своём городе — кофе, падел, кино, караоке — и жмёт «Пойду». Ничего не нужно скачивать: всё внутри Telegram.</p>
-      <ul>
-        <li>Организатор подтверждает гостей, точное место видят только подтверждённые</li>
-        <li>Рейтинг надёжности: проведённые и посещённые встречи, неявки</li>
-        <li>Бот сам напоминает о встрече и спрашивает «Встреча состоялась?»</li>
-        <li>Любой город мира от 50 000 жителей</li>
-      </ul>
-      <a class="go" href="https://t.me/dvizh_meet_bot?start=portfolio">Открыть в Telegram →</a>
+        <article class="prod">
+          <div class="shot"><img src="img/analyzer.jpg" alt="Главная страница Pacifica Wallet Analyzer"></div>
+          <div>
+            <div class="meta">Веб-сервис · работает с июля 2026</div>
+            <h3>Pacifica Wallet Analyzer</h3>
+            <p>Анализ кошельков на бирже Pacifica (Solana): какой это трейдер и за счёт чего он заработал или потерял.</p>
+            <ul>
+              <li>Пять типов: маркет-мейкер, бот, ручной трейдер, фармер объёма, неактивный</li>
+              <li>P&amp;L с учётом вводов и выводов, разбивка по месяцам</li>
+              <li>Только публичные данные биржи</li>
+            </ul>
+            <a class="go" href="https://pacificawanalyzer.com">pacificawanalyzer.com</a>
+          </div>
+        </article>
+      </div>
     </div>
-  </article>
+  </section>
 
-  <article class="prod">
-    <div class="shot"><img src="img/analyzer.jpg" alt="Главная страница Pacifica Wallet Analyzer"></div>
-    <div class="body">
-      <span class="tag">Сайт · работает с июля 2026</span>
-      <h3>Pacifica Wallet Analyzer</h3>
-      <p>Вставляешь адрес кошелька на бирже Pacifica (Solana) — и видишь, какой это трейдер и за счёт чего он заработал или потерял.</p>
-      <ul>
-        <li>Пять типов: маркет-мейкер, бот, ручной трейдер, фармер объёма, неактивный</li>
-        <li>Честный P&amp;L с учётом вводов и выводов, карта прибыли по месяцам</li>
-        <li>Только публичные данные биржи, ничего не выдумано</li>
-      </ul>
-      <a class="go" href="https://pacificawanalyzer.com">pacificawanalyzer.com →</a>
+  <section id="experience">
+    <div class="sec-head">
+      <div class="sec-title">Опыт в web3</div>
+      <div>
+        <div class="job">
+          <div class="who">Joystream<a href="https://www.joystream.org">joystream.org</a></div>
+          <div><div class="role">Маркетинг: фокус-группа в команде маркетинга</div>
+            <p>Работа в международной команде: тестирование идей и материалов на аудитории, обратная связь по продукту и продвижению.</p></div>
+        </div>
+        <div class="job">
+          <div class="who">Aleo<a href="https://aleo.org">aleo.org</a></div>
+          <div><div class="role">Тестирование сети и комьюнити</div>
+            <p>Участие в тестировании блокчейна и в жизни сообщества.</p></div>
+        </div>
+        <div class="job">
+          <div class="who">Pacifica<a href="https://pacifica.fi">pacifica.fi</a></div>
+          <div><div class="role">Инструменты для комьюнити</div>
+            <p>Сделал Pacifica Wallet Analyzer — сервис анализа кошельков трейдеров биржи.</p></div>
+        </div>
+      </div>
     </div>
-  </article>
+  </section>
 
-  <div class="mini">
-    <h3>ИИ-агент для X</h3>
-    <p>Пишет посты о проекте, делает к ним картинки и публикует после моего одобрения — с компьютера или прямо из Telegram.</p>
-  </div>
-
-  <h2>Опыт в web3</h2>
-  <div class="exp">
-    <div class="job">
-      <div class="who">Joystream<a href="https://www.joystream.org">joystream.org</a></div>
-      <p><b>Маркетинг: фокус-группа в команде маркетинга</b>Работа в международной команде: тестирование идей и материалов на аудитории, обратная связь по продукту и продвижению.</p>
+  <section>
+    <div class="sec-head">
+      <div class="sec-title">Также</div>
+      <div class="chips">
+        <span class="chip">Тестнеты блокчейнов</span>
+        <span class="chip">Амбассадорские программы</span>
+        <span class="chip">Аирдропы</span>
+        <span class="chip">Разработка с ИИ</span>
+        <span class="chip">Telegram-боты и мини-приложения</span>
+      </div>
     </div>
-    <div class="job">
-      <div class="who">Aleo<a href="https://aleo.org">aleo.org</a></div>
-      <p><b>Тестирование сети и комьюнити</b>Участие в тестировании блокчейна и в жизни сообщества.</p>
-    </div>
-    <div class="job">
-      <div class="who">Pacifica<a href="https://pacifica.fi">pacifica.fi</a></div>
-      <p><b>Инструменты и контент для комьюнити</b>Сделал Pacifica Wallet Analyzer и ИИ-агента, который ведёт посты о проекте в X.</p>
-    </div>
-  </div>
-
-  <h2>Ещё</h2>
-  <div class="chips">
-    <span class="chip">Тестнеты блокчейнов</span>
-    <span class="chip">Амбассадорские программы</span>
-    <span class="chip">Аирдропы</span>
-    <span class="chip">Вайбкодинг: продукты с ИИ</span>
-    <span class="chip">Telegram-боты и мини-приложения</span>
-  </div>
+  </section>
 
   <footer>
-    <span>Марат · 2026</span>
-    <a class="btn main" href="https://t.me/MarikJudo">✈️ Написать в Telegram</a>
+    <span class="c">© 2026 Марат</span>
+    <a class="btn main" href="https://t.me/MarikJudo">Написать в Telegram</a>
   </footer>
 </div>
 </body>
